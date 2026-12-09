@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — protocols that record no token, ranked</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Protocols that record no token yet, ranked by what a token would be
+    worth if their record stayed as it is — and how to farm each one.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="panel" id="calibration">
+  <h2>How the value is set</h2>
+  <p id="calibText"></p>
+  <div class="stats" id="calibStats"></div>
+  <p class="formula" id="formula"></p>
+</section>
+
+<section class="panel controls">
+  <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label>Min TVL <select id="minTvl">
+    <option value="0">Any TVL</option>
+    <option value="50000000">$50M and up (watchlist floor)</option>
+    <option value="100000000">$100M and up</option>
+    <option value="1000000000">$1B and up</option>
+  </select></label>
+  <button id="resetFilters" type="button">Clear filters</button>
+  <p class="count" id="count"></p>
+</section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr>
+        <th data-sort="rank">#</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="category">Category</th>
+        <th data-sort="chains">Chains</th>
+        <th data-sort="tvl_usd">TVL</th>
+        <th data-sort="change_7d">7d</th>
+        <th data-sort="age_days">Age</th>
+        <th data-sort="implied_value_usd">Implied value</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Click a row for the model breakdown and the farm plan.</p>
+
+  <section class="panel" id="detail" hidden>
+    <h2 id="detailTitle"></h2>
+    <div id="detailFacts"></div>
+    <h3>Model breakdown</h3>
+    <table class="breakdown"><tbody id="detailModel"></tbody></table>
+    <h3>Farm plan</h3>
+    <ol id="detailSteps"></ol>
+  </section>
+
+  <section class="panel">
+    <h2>Model sandbox</h2>
+    <p>Change a constant and the board re-ranks from the same snapshot.
+    The submitted board uses the defaults.</p>
+    <div class="sandbox">
+      <label>Base multiple <span id="vBase"></span>
+        <input id="sBase" type="range" min="0.05" max="0.5" step="0.01"></label>
+      <label>Growth weight <span id="vGrowth"></span>
+        <input id="sGrowth" type="range" min="0" max="1" step="0.05"></label>
+      <label>Maturity floor <span id="vMat"></span>
+        <input id="sMat" type="range" min="0.5" max="0.9" step="0.05"></label>
+      <button id="resetModel" type="button">Reset to submitted model</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Live tokens — the market's own values</h2>
+    <p>These protocols already trade. Their market caps are the market's own
+    numbers, never a model's, and they are what the base multiple is
+    calibrated from. They are not ranked on the board.</p>
+    <table id="live">
+      <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>Mcap / TVL</th></tr></thead>
+      <tbody id="liveRows"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Data: the sealed snapshot, fetched once from DefiLlama's public
+  protocols endpoint. A protocol "records no token" in that snapshot — the
+  snapshot is not proof it has none. Implied value is this entry's own claim,
+  never a prediction that a token will be issued or what it will trade at.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
